@@ -11,7 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Enqueue theme stylesheet.
  */
 function aist_enqueue_styles() {
-    wp_enqueue_style( 'aist-style', get_stylesheet_uri(), array(), '1.0.0' );
+    $style_path = get_stylesheet_directory() . '/style.css';
+    $version    = file_exists( $style_path ) ? (string) filemtime( $style_path ) : '1.2.0';
+    wp_enqueue_style( 'aist-style', get_stylesheet_uri(), array(), $version );
 }
 add_action( 'wp_enqueue_scripts', 'aist_enqueue_styles' );
 
